@@ -1,0 +1,50 @@
+{
+  "name": "quartz-language",
+  "displayName": "Quartz Language Support",
+  "description": "Syntax highlighting for the Quartz programming language",
+  "version": "1.0.0",
+  "publisher": "quartz",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "quartz",
+        "aliases": [
+          "Quartz",
+          "quartz"
+        ],
+        "extensions": [
+          ".qz",
+          ".qzb"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icons/quartz-icon.png",
+          "dark": "./icons/quartz-icon.png"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "quartz",
+        "scopeName": "source.quartz",
+        "path": "./syntaxes/quartz.tmLanguage.json"
+      }
+    ]
+  },
+  "icon": "icons/quartz-icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/quartz-language"
+  },
+  "keywords": [
+    "quartz",
+    "syntax",
+    "highlighting"
+  ]
+}

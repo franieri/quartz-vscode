@@ -1,0 +1,119 @@
+import system.io as io;
+import system.math as math;
+
+// This is a sample Quartz file to test syntax highlighting
+
+/* 
+ * Multi-line comment example
+ * Testing block comments
+ */
+
+// Define a class with methods
+class Calculator {
+    int result;
+    double lastValue;
+    
+    // Constructor-like initialization
+    fn init() -> void {
+        result = 0;
+        lastValue = 0.0;
+    }
+    
+    // Add two numbers
+    fn add(a: int, b: int) -> int {
+        result = a + b;
+        return result;
+    }
+    
+    // Multiply with doubles
+    fn multiply(a: double, b: double) -> double {
+        lastValue = a * b;
+        return lastValue;
+    }
+}
+
+// Main execution
+let calc = new Calculator();
+calc.init();
+
+// Test arithmetic operators
+let x = 10;
+x += 5;
+x *= 2;
+x++;
+
+// Test comparison operators
+if (x > 20 && x <= 50) {
+    io.println("x is between 20 and 50");
+} else {
+    io.println("x is out of range");
+}
+
+// Test loop with break and continue
+let i = 0;
+while (i < 10) {
+    i++;
+    if (i == 5) {
+        continue;
+    }
+    if (i == 8) {
+        break;
+    }
+    io.println("i: \{i}");
+}
+
+// Test for-in loop
+let numbers = [1, 2, 3, 4, 5];
+for (num in numbers) {
+    io.println("Number: \{num}");
+}
+
+// Test exception handling
+try {
+    let result = calc.add(10, 20);
+    io.println("Result: \{result}");
+    throw new ValueError("Test exception");
+} catch (ValueError e) {
+    io.println("Caught error: \{e.message}");
+} finally {
+    io.println("Cleanup completed");
+}
+
+// Test string interpolation
+let name = "Quartz";
+let version = 1.0;
+io.println("Welcome to \{name} version \{version}!");
+
+// Test math functions
+let angle = math.pow(2, 3);
+let root = math.sqrt(16);
+let absolute = math.abs(-42);
+
+io.println("2^3 = \{angle}");
+io.println("sqrt(16) = \{root}");
+io.println("abs(-42) = \{absolute}");
+
+// Test boolean constants
+let isTrue = true;
+let isFalse = false;
+let nothing = null;
+
+// Test array and dictionary
+let myArray = [1, 2, 3, 4, 5];
+let myDict = {
+    "key1": "value1",
+    "key2": 42,
+    "key3": true
+};
+
+// Access elements
+io.println("First element: \{myArray[0]}");
+io.println("Dictionary value: \{myDict['key1']}");
+
+// Test different number formats
+let decimal = 42;
+let floating = 3.14159;
+let hex = 0xFF;
+let scientific = 1.5e-10;
+
+io.println("All tests completed!");

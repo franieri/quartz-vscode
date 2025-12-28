@@ -1,0 +1,214 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Quartz",
+  "scopeName": "source.quartz",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#keywords" },
+    { "include": "#types" },
+    { "include": "#constants" },
+    { "include": "#operators" },
+    { "include": "#numbers" },
+    { "include": "#functions" },
+    { "include": "#classes" },
+    { "include": "#variables" },
+    { "include": "#punctuation" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.quartz",
+          "match": "//.*$"
+        },
+        {
+          "name": "comment.block.quartz",
+          "begin": "/\\*",
+          "end": "\\*/"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.quartz",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.quartz",
+              "match": "\\\\(n|r|t|\\\\|\"|')"
+            },
+            {
+              "name": "meta.embedded.line.quartz",
+              "begin": "\\\\\\{",
+              "end": "\\}",
+              "patterns": [
+                { "include": "$self" }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.single.quartz",
+          "begin": "'",
+          "end": "'",
+          "patterns": [
+            {
+              "name": "constant.character.escape.quartz",
+              "match": "\\\\(n|r|t|\\\\|\"|')"
+            }
+          ]
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.quartz",
+          "match": "\\b(if|else|while|for|do|break|continue|return|throw|try|catch|finally|in)\\b"
+        },
+        {
+          "name": "keyword.other.quartz",
+          "match": "\\b(import|as|from|export|class|fn|let|const|var|new)\\b"
+        },
+        {
+          "name": "storage.modifier.quartz",
+          "match": "\\b(public|private|protected|static|final|abstract)\\b"
+        }
+      ]
+    },
+    "types": {
+      "patterns": [
+        {
+          "name": "storage.type.primitive.quartz",
+          "match": "\\b(int|string|bool|double|float|void|any|null|object|array)\\b"
+        },
+        {
+          "name": "entity.name.type.quartz",
+          "match": "\\b[A-Z][a-zA-Z0-9_]*\\b"
+        }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        {
+          "name": "constant.language.quartz",
+          "match": "\\b(true|false|null|undefined|this|super)\\b"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.arithmetic.quartz",
+          "match": "(\\+|\\-|\\*|\\/|%|\\+\\+|\\-\\-|\\+=|\\-=|\\*=|\\/=|%=)"
+        },
+        {
+          "name": "keyword.operator.comparison.quartz",
+          "match": "(==|!=|<|>|<=|>=)"
+        },
+        {
+          "name": "keyword.operator.logical.quartz",
+          "match": "(&&|\\|\\||!)"
+        },
+        {
+          "name": "keyword.operator.assignment.quartz",
+          "match": "(=)"
+        },
+        {
+          "name": "keyword.operator.arrow.quartz",
+          "match": "(->)"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.float.quartz",
+          "match": "\\b\\d+\\.\\d+([eE][+-]?\\d+)?\\b"
+        },
+        {
+          "name": "constant.numeric.integer.quartz",
+          "match": "\\b\\d+\\b"
+        },
+        {
+          "name": "constant.numeric.hex.quartz",
+          "match": "\\b0[xX][0-9a-fA-F]+\\b"
+        }
+      ]
+    },
+    "functions": {
+      "patterns": [
+        {
+          "name": "entity.name.function.quartz",
+          "match": "\\b(fn)\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*\\(",
+          "captures": {
+            "1": { "name": "keyword.other.quartz" },
+            "2": { "name": "entity.name.function.quartz" }
+          }
+        },
+        {
+          "name": "meta.function-call.quartz",
+          "match": "\\b([a-zA-Z_][a-zA-Z0-9_]*)\\s*\\(",
+          "captures": {
+            "1": { "name": "entity.name.function.call.quartz" }
+          }
+        }
+      ]
+    },
+    "classes": {
+      "patterns": [
+        {
+          "name": "meta.class.quartz",
+          "match": "\\b(class)\\s+([A-Z][a-zA-Z0-9_]*)",
+          "captures": {
+            "1": { "name": "keyword.other.quartz" },
+            "2": { "name": "entity.name.type.class.quartz" }
+          }
+        },
+        {
+          "name": "meta.new-instance.quartz",
+          "match": "\\b(new)\\s+([A-Z][a-zA-Z0-9_]*)",
+          "captures": {
+            "1": { "name": "keyword.other.quartz" },
+            "2": { "name": "entity.name.type.class.quartz" }
+          }
+        }
+      ]
+    },
+    "variables": {
+      "patterns": [
+        {
+          "name": "variable.other.quartz",
+          "match": "\\b[a-z_][a-zA-Z0-9_]*\\b"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.terminator.statement.quartz",
+          "match": ";"
+        },
+        {
+          "name": "punctuation.separator.comma.quartz",
+          "match": ","
+        },
+        {
+          "name": "punctuation.accessor.quartz",
+          "match": "\\."
+        },
+        {
+          "name": "punctuation.section.brackets.quartz",
+          "match": "[\\[\\]\\{\\}\\(\\)]"
+        },
+        {
+          "name": "punctuation.separator.colon.quartz",
+          "match": ":"
+        }
+      ]
+    }
+  }
+}

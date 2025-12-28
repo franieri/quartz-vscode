@@ -1,0 +1,26 @@
+<!-- Simple SVG icon for Quartz Language -->
+<svg width="128" height="128" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="128" height="128" rx="20" fill="#4A90E2"/>
+  
+  <!-- Quartz Crystal Shape -->
+  <g transform="translate(64, 64)">
+    <!-- Main crystal -->
+    <polygon points="0,-40 30,-15 30,15 0,40 -30,15 -30,-15" 
+             fill="#FFFFFF" opacity="0.9"/>
+    
+    <!-- Facets for depth -->
+    <polygon points="0,-40 30,-15 0,-5" fill="#E3F2FD"/>
+    <polygon points="0,-40 -30,-15 0,-5" fill="#BBDEFB"/>
+    <polygon points="0,40 30,15 0,5" fill="#90CAF9"/>
+    <polygon points="0,40 -30,15 0,5" fill="#64B5F6"/>
+  </g>
+  
+  <!-- Letter Q -->
+  <text x="64" y="84" 
+        font-family="Arial, sans-serif" 
+        font-size="48" 
+        font-weight="bold" 
+        fill="#1565C0" 
+        text-anchor="middle">Q</text>
+</svg>
